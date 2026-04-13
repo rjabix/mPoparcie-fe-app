@@ -1,1 +1,8 @@
 <p>home-page works!</p>
+
+@if (loginService.user(); as user) {
+  <p>Hello, {{ GetUsersFirstName() }}</p>
+  <p>User id: {{ user.Id }}</p>
+} @else {
+  <p>Not logged in</p>
+}

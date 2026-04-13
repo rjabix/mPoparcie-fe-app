@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, inject} from '@angular/core';
+import {LoginService} from '../../../services/login-service';
 
 @Component({
   selector: 'app-home-page',
@@ -6,4 +7,11 @@ import { Component } from '@angular/core';
   templateUrl: './home-page.html',
   styles: '',
 })
-export class HomePage {}
+export class HomePage {
+  protected readonly loginService = inject(LoginService);
+
+  protected GetUsersFirstName(): string {
+    return this.loginService.user()?.FullName
+      .split(' ')[0] ?? '';
+  }
+}
