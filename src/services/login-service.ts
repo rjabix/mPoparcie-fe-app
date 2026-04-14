@@ -1,29 +1,34 @@
-import { Injectable, computed, signal } from '@angular/core';
+import {Injectable, computed, signal, inject} from '@angular/core';
 import {User} from '../models/user';
+import {AuthService} from './auth-service';
 
 @Injectable({ providedIn: 'root' })
 export class LoginService {
-  private readonly STORAGE_KEY = 'auth_user';
+  private static readonly STORAGE_KEY = 'auth_user';
+
+  private readonly _authService = inject(AuthService);
 
   private readonly _user = signal<User | null>(this.loadUser());
-  readonly user = this._user.asReadonly();
-  readonly isLoggedIn = computed(() => this._user() !== null);
 
-  login(): boolean {
-    let user = new User("1", "test@email.com", "UpoWikman")
+  public readonly user = this._user.asReadonly();
+  public readonly isLoggedIn = computed(() => this._user() !== null);
+
+  public async login(): Promise<boolean> {
+    let user = await this._authService.login()
     this._user.set(user);
-    sessionStorage.setItem(this.STORAGE_KEY, JSON.stringify(user));
+    sessionStorage.setItem(LoginService.STORAGE_KEY, JSON.stringify(user));
 
     return true;
   }
 
-  logout(): void {
+  public async logout(): Promise<void> {
     this._user.set(null);
-    sessionStorage.removeItem(this.STORAGE_KEY);
+    sessionStorage.removeItem(LoginService.STORAGE_KEY);
+    await this._authService.logout();
   }
 
   private loadUser(): User | null {
-    const raw = localStorage.getItem(this.STORAGE_KEY);
+    const raw = localStorage.getItem(LoginService.STORAGE_KEY);
     if (!raw) return null;
 
     try {
