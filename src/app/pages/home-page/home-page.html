@@ -1,8 +1,22 @@
-<p>home-page works!</p>
-
+<div class="p-4">
 @if (loginService.user(); as user) {
   <p>Hello, {{ GetUsersFirstName() }}</p>
   <p>User id: {{ user.Id }}</p>
 } @else {
   <p>Not logged in</p>
 }
+
+@if (petitions$ | async; as petitions) {
+  @if (petitions.length === 0) {
+    <p>No petitions yet.</p>
+  } @else {
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      @for (petition of petitions; track petition.id) {
+        <app-petition-card class="block h-full" [petition]="petition"></app-petition-card>
+      }
+    </div>
+  }
+} @else {
+  <p>Loading petitions...</p>
+}
+</div>

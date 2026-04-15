@@ -10,6 +10,7 @@ export class Petition {
     public organizationName: string,
     public dueDate: Date,
     public supportersCount: number,
-    public neededSupportersCount: number
+    public neededSupportersCount: number,
+    public tag: string
   ) {}
 }

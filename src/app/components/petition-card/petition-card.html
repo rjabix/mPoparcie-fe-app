@@ -1,0 +1,30 @@
+<article class="flex h-full flex-col rounded-[10px] border border-[#e4e6eb] bg-[#f6f7f9] p-3 shadow-sm">
+  <div class="mb-2 inline-block w-fit rounded-full bg-[#e8f1ff] px-2 py-1 text-[11px] leading-none text-[#385f9a]">
+    {{ petition.tag }}
+  </div>
+
+  <h3 class="mb-1 text-[28px] leading-tight font-semibold text-gray-800">
+    {{ petition.title }}
+  </h3>
+
+  <p class="mb-2 line-clamp-2 text-sm leading-[1.35] text-gray-500">
+    {{ petition.description }}
+  </p>
+
+  <p class="mb-2.5 text-[13px] text-gray-500">
+    by {{ petition.organizationName }}
+  </p>
+
+  <div class="mb-1 mt-auto flex items-center justify-between text-xs text-gray-500">
+    <span>{{ petition.supportersCount | number }}</span>
+    <span>{{ petition.neededSupportersCount | number }} goal</span>
+  </div>
+
+  <div class="mb-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#dbe3ef]">
+    <div class="h-full bg-[#2463eb]" [style.width.%]="progressPercent"></div>
+  </div>
+
+  <p class="text-xs text-gray-500">
+    Deadline: {{ petition.dueDate | date:'M/d/yyyy' }}
+  </p>
+</article>
